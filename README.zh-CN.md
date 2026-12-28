@@ -1,4 +1,4 @@
-[English](README.md) · **中文**
+[English](README.md) · **中文** · [个人网站 ↗](https://createyourx-factor.github.io/#zh)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dark-small.svg">
