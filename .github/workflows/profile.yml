@@ -1,0 +1,39 @@
+name: Update public profile
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml', 'scripts/profile.py']
+permissions:
+  contents: write
+concurrency:
+  group: public-profile
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Generate contribution SVGs
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: CreateYourX-factor
+          outputs: |
+            assets/snake.svg?color_snake=%2300795e
+            assets/snake-dark.svg?palette=github-dark&color_snake=%2360ecc1
+      - name: Refresh public commit history
+        if: hashFiles('scripts/profile.py') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/profile.py
+      - name: Publish changed files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/snake.svg assets/snake-dark.svg README.md README.zh-CN.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh public activity and contribution snake"
+          git push
