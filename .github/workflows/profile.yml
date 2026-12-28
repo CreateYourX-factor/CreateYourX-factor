@@ -1,11 +1,6 @@
 name: Update public profile
 on:
-  schedule:
-    - cron: '23 1 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/profile.yml', 'scripts/profile.py']
 permissions:
   contents: write
 concurrency:
