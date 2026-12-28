@@ -17,15 +17,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Generate contribution SVGs
-        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
-        with:
-          github_user_name: CreateYourX-factor
-          outputs: |
-            assets/snake.svg?color_snake=%2300795e
-            assets/snake-dark.svg?palette=github-dark&color_snake=%2360ecc1
-      - name: Refresh public commit history
-        if: hashFiles('scripts/profile.py') != ''
+      - name: Refresh public profile
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/profile.py
